@@ -71,9 +71,13 @@ export default function Landing() {
             <img
               fetchPriority="high"
               src="/art/mixtape-hero.webp"
+              srcSet="/art/mixtape-hero-640.webp 640w, /art/mixtape-hero.webp 1254w"
+              sizes="(max-width: 720px) min(96vw, 410px), (max-width: 1360px) 46vw, 630px"
+              width="1254"
+              height="1254"
               alt="A handmade pink cassette, iridescent CD, ribbon-wrapped present and a taped sunset photograph"
             />
-            <span className="scribble">
+            <span className="scribble" aria-hidden="true">
               <svg viewBox="0 0 62 32" aria-hidden="true">
                 <path d="M58 27Q14 30 9 4m0 0-4 10M9 4l12 4" />
               </svg>{' '}

@@ -201,7 +201,7 @@ test('landing, studio and sample adapt to small and large screens', async ({
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Toggle navigation' }).click()
+  await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('link', { name: 'Mixtape styles', exact: true }).click()
   await expect(page).toHaveURL(/#styles$/)
 })

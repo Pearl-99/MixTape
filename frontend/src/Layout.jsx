@@ -29,6 +29,7 @@ export function Header() {
         <div className="shell navbar">
           <Brand />
           <nav
+            id="main-navigation"
             className={open ? 'navlinks shown' : 'navlinks'}
             aria-label="Main navigation"
           >
@@ -54,7 +55,8 @@ export function Header() {
               </span>
             </Link>
             <button
-              aria-label="Toggle navigation"
+              aria-label={open ? 'Close navigation' : 'Open navigation'}
+              aria-controls="main-navigation"
               aria-expanded={open}
               className="menu iconbtn"
               onClick={() => setOpen(!open)}

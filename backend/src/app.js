@@ -5,6 +5,7 @@ import mongoose from 'mongoose'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { routes } from './routes.js'
+import { pageFor } from '../../shared/seo.mjs'
 export function createApp() {
   const app = express()
   const production = process.env.NODE_ENV === 'production'
@@ -36,6 +37,14 @@ export function createApp() {
         },
       },
     }),
+  )
+  app.use(
+    ['/api', '/m', '/edit', '/success', '/deleted'],
+    (_req, res, next) => {
+      res.set('X-Robots-Tag', 'noindex, nofollow')
+      res.set('Cache-Control', 'no-store')
+      next()
+    },
   )
   app.use((req, res, next) => {
     if (production && !req.secure)
@@ -72,10 +81,16 @@ export function createApp() {
     res.status(404).json({ message: 'This endpoint could not be found.' }),
   )
   const dist = fileURLToPath(new URL('../../frontend/dist/', import.meta.url))
+  app.get('/index.html', (_req, res) => res.redirect(301, '/'))
   app.use(express.static(dist, { index: false }))
   app.get('/{*path}', (req, res) => {
+    const page = pageFor(req.path)
     res.set('Cache-Control', 'no-store')
-    res.sendFile(path.join(dist, 'index.html'))
+    if (!page.path) res.set('X-Robots-Tag', 'noindex, nofollow')
+    if (page.key === 'missing') res.status(404)
+    const file =
+      page.path === '/' ? 'index.html' : '.pages/' + page.key + '.html'
+    res.sendFile(path.join(dist, file), { dotfiles: 'allow' })
   })
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err)

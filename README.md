@@ -90,8 +90,10 @@ For database-backed tests, set `TEST_MONGODB_URI` in the test process environmen
 ```sh
 npm test
 npm run test:frontend
-npm run build
+npm run test:seo
 ```
+
+The SEO check builds the production site and tests its HTML, response headers, sitemap, robots rules, and social assets. Only the homepage, creation studio, and public sample are prerendered. The public origin in `shared/seo.mjs`, `frontend/public/sitemap.xml`, and `frontend/public/robots.txt` should match the site's canonical domain.
 
 With the app running and Chrome installed, run the browser suite.
 

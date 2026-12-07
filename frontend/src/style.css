@@ -677,3 +677,10 @@ footer {
     gap: 0.4rem;
   }
 }
+@media (scripting: none) {
+  .hero-copy,
+  .recipient-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
