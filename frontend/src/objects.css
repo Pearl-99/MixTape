@@ -1,0 +1,383 @@
+.art-stage {
+  width: 100%;
+  height: 268px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  perspective: 800px;
+}
+.art-stage.compact {
+  height: 170px;
+  background: #e9e2e8;
+}
+.compact.cassette {
+  background: #f0deda;
+}
+.compact.vinyl {
+  background: #e5dcd0;
+}
+.compact.gift {
+  background: #ebdadc;
+}
+.art-stage svg {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+}
+.art-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tape-body {
+  font-size: clamp(8px, 4cqw, 14px);
+  width: 18em;
+  height: 11.4em;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, #ffffff19 2px 3px),
+    linear-gradient(
+      135deg,
+      var(--paper),
+      color-mix(in srgb, var(--ink) 70%, var(--paper))
+    );
+  box-shadow:
+    inset 0 0 0 2px #fff5,
+    inset 0 0 0 5px #54213925,
+    3px 9px 12px #49303930;
+  border: 2px solid #6c3d48;
+  border-radius: 0.72em;
+  position: relative;
+  transform: rotate(-8deg);
+  transition: transform 0.65s;
+}
+.tape-label {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  height: 62%;
+  background: repeating-linear-gradient(
+    0deg,
+    #f9eddb 0 1.05em,
+    #d9bdb0 1.06em 1.12em
+  );
+  border-radius: 0.45em;
+  border: 1px solid #825b59;
+  overflow: hidden;
+}
+.tape-label img {
+  opacity: 0.5;
+}
+.tape-label span {
+  position: relative;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 1.65em/1.45 var(--hand);
+  color: #4f2b37;
+  padding: 0 0.4em;
+}
+.reel-window {
+  position: relative;
+  margin: auto;
+  width: 68%;
+  height: 36%;
+  border-radius: 2em;
+  background: #5a4a45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px;
+  border: 1px solid #302823;
+}
+.reel-window i {
+  width: 1.75em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #3e3333 0 22%, transparent 24%),
+    repeating-conic-gradient(#dfd5c3 0 40deg, #534b45 41deg 60deg);
+  border: 2px solid #e9dfd1;
+}
+.reel-window b {
+  background: linear-gradient(#191515 60%, #92715e 61%);
+  width: 39%;
+  height: 65%;
+  border: 1px solid #311f1c;
+}
+.tape-label small {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font: 600 0.55em sans-serif;
+  letter-spacing: 0.15em;
+  padding: 0.5em 1em;
+}
+.screw {
+  position: absolute;
+  width: 0.5em;
+  height: 0.5em;
+  background: linear-gradient(45deg, #b8b6aa 43%, #555 44% 54%, #b8b6aa 55%);
+  border: 1px solid #56403d;
+  border-radius: 100%;
+}
+.s1 {
+  left: 3%;
+  top: 4%;
+}
+.s2 {
+  right: 3%;
+  top: 4%;
+}
+.s3 {
+  left: 3%;
+  bottom: 4%;
+}
+.s4 {
+  right: 3%;
+  bottom: 4%;
+}
+.tape-base {
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  width: 64%;
+  height: 20%;
+  text-align: center;
+  padding-top: 0.45em;
+  color: #5e4149;
+  background: #e1abb3;
+  border: 1px solid #875b66;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+.opened .reel-window i,
+.opened .laser-disc,
+.opened .record {
+  animation: turn 6s linear infinite;
+}
+.opened .tape-body {
+  transform: rotate(1deg) scale(1.04);
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.case,
+.record-set {
+  font-size: clamp(8px, 4cqw, 14px);
+  width: 13.2em;
+  height: 12em;
+  position: relative;
+  transform: rotate(-7deg);
+  transform-style: preserve-3d;
+}
+.case {
+  border: 4px double #888782;
+  border-radius: 3px;
+  background: #424042;
+  box-shadow: 3px 6px 8px #372e382c;
+}
+.laser-disc {
+  position: absolute;
+  inset: 4% 7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #bccad9,
+    #fff2c6,
+    #c2a7c7,
+    #e8e4f0,
+    #a8cfc6,
+    #ece2c0,
+    #d2afcb,
+    #bccad9
+  );
+  box-shadow: inset 0 0 0 2px #e5e6e7;
+}
+.laser-disc b,
+.record i {
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+}
+.laser-disc b:after,
+.record i:after {
+  content: '';
+  position: absolute;
+  inset: 37%;
+  border-radius: 50%;
+  background: #403c3b;
+}
+.case-lid,
+.record-sleeve {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 11px, #fff3 12px 13px),
+    var(--paper);
+  border: 3px double #ffffffb3;
+  box-shadow: 2px 3px 4px #30262030;
+  color: var(--ink);
+}
+.case-lid {
+  transform-origin: left;
+  transition: transform 0.75s;
+  backface-visibility: hidden;
+  border-left: 8px ridge #a5a5a3;
+}
+.case-lid span,
+.record-sleeve span {
+  font: 2.1em/1 var(--hand);
+  text-align: center;
+  z-index: 1;
+  max-width: 94%;
+  padding: 0.15em 0.3em;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.case-lid svg,
+.record-sleeve svg {
+  display: block;
+  margin: auto auto 0.2em;
+}
+.opened .case-lid {
+  transform: rotateY(-116deg);
+}
+.record-set {
+  transform: rotate(-7deg) translateX(-7%);
+  height: 12em;
+  width: 12em;
+}
+.record {
+  position: absolute;
+  inset: 1%;
+  translate: 23% -4%;
+  transition: translate 0.7s;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #312c2e 0 1px, #211f21 2px 3px);
+  box-shadow: 3px 4px 6px #30202024;
+}
+.record i svg {
+  position: absolute;
+  top: 10%;
+}
+.record-sleeve {
+  background:
+    repeating-linear-gradient(120deg, transparent 0 13px, #ffffff40 14px 16px),
+    var(--ink);
+  border: 1px solid #674e52;
+}
+.opened .record {
+  translate: 50% -12%;
+}
+.opened .record-sleeve {
+  transform: translateX(-12%);
+  transition: 0.6s;
+}
+.gift-object {
+  font-size: clamp(8px, 4cqw, 14px);
+  position: relative;
+  width: 12em;
+  height: 9em;
+  transform: rotate(-6deg);
+}
+.box-base,
+.box-lid {
+  position: absolute;
+  inset: 22% 3% 0;
+  background:
+    repeating-linear-gradient(45deg, #fff2 0 2px, transparent 3px 10px),
+    var(--paper);
+  border: 1px solid #8b626080;
+  box-shadow: 2px 5px 8px #4b293426;
+  overflow: hidden;
+}
+.box-base i,
+.box-lid i {
+  position: absolute;
+  inset: 0 40%;
+  background: var(--ink);
+  box-shadow: inset 3px 0 3px #ffffff30;
+}
+.box-lid {
+  inset: 12% 0 62%;
+  overflow: visible;
+  transform-origin: 12% 60%;
+  transition: transform 0.7s;
+}
+.bow {
+  position: absolute;
+  bottom: 100%;
+  left: 48%;
+  z-index: 1;
+}
+.bow:before,
+.bow:after {
+  content: '';
+  width: 2.5em;
+  height: 1.65em;
+  border: 0.45em solid var(--ink);
+  position: absolute;
+  bottom: 0;
+  border-radius: 70% 60% 10% 65%;
+  transform: rotate(15deg);
+  right: -0.25em;
+}
+.bow:after {
+  left: -0.25em;
+  transform: scaleX(-1) rotate(15deg);
+}
+.gift-tag,
+.gift-inside {
+  background: #fff5df;
+  font: 1.3em var(--hand);
+  color: #623741;
+  text-align: center;
+  position: absolute;
+  padding: 0.2em 0.6em;
+  box-shadow: 1px 2px 3px #432a2a26;
+}
+.gift-tag {
+  top: 41%;
+  left: 46%;
+  rotate: 10deg;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gift-inside {
+  inset: 27% 10% auto;
+  transition: transform 0.7s;
+}
+.gift-inside svg {
+  display: block;
+  margin: auto;
+}
+.opened .box-lid {
+  transform: translate(-24%, -170%) rotate(-19deg);
+}
+.opened .gift-inside {
+  transform: translateY(-72%);
+}
+.art-stage.compact .tape-body {
+  font-size: clamp(6px, 3.8cqw, 10px);
+}
+.compact .case,
+.compact .record-set,
+.compact .gift-object {
+  font-size: clamp(6.5px, 3.8cqw, 10px);
+}
